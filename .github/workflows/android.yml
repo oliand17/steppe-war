@@ -35,7 +35,8 @@ jobs:
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
           echo "JDK=$JDK SDK=$SDK"
           mkdir -p "$HOME/.config/godot"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JDK" "$SDK" > "$HOME/.config/godot/editor_settings-4.3.tres"
+          KS="$(pwd)/debug.keystore"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JDK" "$SDK" "$KS" > "$HOME/.config/godot/editor_settings-4.3.tres"
           cat "$HOME/.config/godot/editor_settings-4.3.tres"
 
       - name: Import project
