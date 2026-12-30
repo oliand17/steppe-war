@@ -42,6 +42,15 @@ jobs:
       - name: Import project
         run: godot --headless --import || true
 
+      - name: Diagnose Android SDK
+        run: |
+          SDK=/usr/lib/android-sdk
+          ls "$SDK" || true
+          ls "$SDK/build-tools" || true
+          ls "$SDK/platform-tools" | head -20 || true
+          ls "$SDK/build-tools"/*/ | head -40 || true
+          find "$SDK" -name apksigner | head -5 || true
+
       - name: Export APK
         env:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/debug.keystore
@@ -49,7 +58,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build
-          godot --headless --export-debug "Android" build/steppe-war.apk
+          godot --headless --verbose --export-debug "Android" build/steppe-war.apk
           ls -la build
 
       - name: Upload APK
